@@ -43,9 +43,9 @@ inputs:
     default: strict
   version:
     description: >
-      Version of TruffleHog to install, such as 3.99.7. A leading "v" is
+      Version of TruffleHog to install, such as 3.100.1. A leading "v" is
       ignored, and environment variables are expanded.
-    default: "3.99.7"
+    default: "3.100.1"
 
 runs:
   using: composite

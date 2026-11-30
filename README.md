@@ -17,7 +17,7 @@ A gate that tells findings from failures · SARIF for code scanning · JUnit for
 [![CircleCI Community](https://img.shields.io/badge/community-CircleCI%20Discuss-343434.svg)](https://discuss.circleci.com/c/ecosystem/orbs)
 
 ![CircleCI orb and GitHub Actions](https://img.shields.io/badge/CI-CircleCI%20%7C%20GitHub%20Actions-126ED3?style=for-the-badge)
-![TruffleHog 3.97.0 to 3.99.7](https://img.shields.io/badge/TruffleHog-3.97.0%20to%203.99.7-5A3D2B?style=for-the-badge)
+![TruffleHog 3.97.0 to 3.100.1](https://img.shields.io/badge/TruffleHog-3.97.0%20to%203.100.1-5A3D2B?style=for-the-badge)
 ![amd64 and arm64](https://img.shields.io/badge/arch-amd64%20%7C%20arm64-0EA5E9?style=for-the-badge&logo=linux&logoColor=white)
 ![SHA-512 verified by default](https://img.shields.io/badge/SHA--512-strict%20by%20default-16A34A?style=for-the-badge)
 ![No sudo required](https://img.shields.io/badge/sudo-not%20required-DB2777?style=for-the-badge)
@@ -98,7 +98,7 @@ flowchart LR
 version: 2.1
 
 orbs:
-  trufflehog: juburr/trufflehog-orb@0.2.0
+  trufflehog: juburr/trufflehog-orb@0.2.1
 
 jobs:
   secrets:
@@ -133,8 +133,8 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: juburr/trufflehog-orb/actions/install@v0.2.0
-      - uses: juburr/trufflehog-orb/actions/scan@v0.2.0
+      - uses: juburr/trufflehog-orb/actions/install@v0.2.1
+      - uses: juburr/trufflehog-orb/actions/scan@v0.2.1
       - uses: github/codeql-action/upload-sarif@v4
         if: always()
         with:
@@ -221,7 +221,7 @@ Every parameter that names a value (`version`, `base_ref`, `paths` and the like)
 
 | Parameter | Default | Description |
 |---|---|---|
-| `version` | `3.99.7` | The TruffleHog release to install. |
+| `version` | `3.100.1` | The TruffleHog release to install. |
 | `verify_checksums` | `strict` | `strict` refuses a release the table doesn't list, before downloading; `known_versions` installs it unverified, with a warning; `false` verifies nothing. |
 | `install_path` | `$HOME/bin` | Where to install `trufflehog`; added to the `PATH` of later steps. |
 | `caching` | `true` | Cache the verified release between jobs. |
@@ -266,8 +266,8 @@ Every command has a composite action of the same name, with the same inputs and 
 
 | Action | Command |
 |---|---|
-| `juburr/trufflehog-orb/actions/install@v0.2.0` | `install` |
-| `juburr/trufflehog-orb/actions/scan@v0.2.0` | `scan` |
+| `juburr/trufflehog-orb/actions/install@v0.2.1` | `install` |
+| `juburr/trufflehog-orb/actions/scan@v0.2.1` | `scan` |
 
 What one action exports, later steps see, as with CircleCI's `BASH_ENV`. A few differences:
 
@@ -291,7 +291,7 @@ What one action exports, later steps see, as with CircleCI's `BASH_ENV`. A few d
 ## 💻 Supported Platforms
 
 - **Executors.** Linux on amd64 or arm64, with bash 4, curl or wget, tar, gzip, git and jq: `cimg/base`, CircleCI's machine images, and GitHub's Ubuntu runners. TruffleHog is a static binary.
-- **TruffleHog.** Every release from 3.97.0 to 3.99.7 (3.99.5 has no release assets). CI tests the default on both architectures, and 3.97.0's install.
+- **TruffleHog.** Every release from 3.97.0 to 3.100.1 (3.99.5 has no release assets). CI tests the default on both architectures, and 3.97.0's install.
 
 ## 🔑 Mirrors That Need a Login
 
@@ -319,7 +319,7 @@ An entry the install can't use as curl would, one without a login or password or
 
 ## 🔐 Checksum Verification
 
-`install.sh` holds the SHA-512 of the `trufflehog` binary in the Linux amd64 and arm64 archives of every TruffleHog release from **3.97.0 to 3.99.7**. Each entry was added only after:
+`install.sh` holds the SHA-512 of the `trufflehog` binary in the Linux amd64 and arm64 archives of every TruffleHog release from **3.97.0 to 3.100.1**. Each entry was added only after:
 
 1. **The release's `checksums.txt` verified** against its keyless cosign signature and certificate, signed by TruffleHog's release workflow at that release's tag (`release.yml@refs/tags/v<version>`).
 2. **The archive matched** its SHA-256 in that list.
