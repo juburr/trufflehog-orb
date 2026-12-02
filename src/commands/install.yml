@@ -43,9 +43,9 @@ parameters:
       verification and is not recommended.
   version:
     type: string
-    default: "3.99.7"
+    default: "3.100.1"
     description: >
-      Version of TruffleHog to install, such as 3.99.7. A leading "v" is
+      Version of TruffleHog to install, such as 3.100.1. A leading "v" is
       ignored, and environment variables are expanded.
 steps:
   - when:

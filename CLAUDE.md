@@ -50,7 +50,7 @@ bash tests/make_fixture_repo.sh /tmp/fixture
 - **Mirror.** `tool_install` reads `download_base_url` (`trufflehog_download_base_url`), an https mirror that replaces `https://github.com` in the release URL, refusing credentials, a query or a fragment, then runs the shared single-binary install.
 - **Smoke test.** `tool_version` runs `trufflehog --no-update --version` without `OVERSEER_BIN_CHECK`, `GO_UPGRADE_BIN_CHECK` and `OVERSEER_IS_SLAVE`. `--version` exits while kingpin parses the flags, before the updater runs. The Linux binaries are UPX-packed (since 3.88.5), so `go version -m` can't read them.
 
-The table covers 3.97.0 to 3.99.7; 3.99.5 (and 3.95.4) were tagged without release assets. `install_hash.sh`'s `verify_upstream` requires, for each release:
+The table covers 3.97.0 to 3.100.1; 3.99.5 (and 3.95.4) were tagged without release assets. `install_hash.sh`'s `verify_upstream` requires, for each release:
 
 1. cosign 2 verifying `trufflehog_<version>_checksums.txt` against its detached `.sig` and `.pem` (GoReleaser's keyless `sign-blob`, no bundle) for the exact identity `https://github.com/trufflesecurity/trufflehog/.github/workflows/release.yml@refs/tags/v<version>` and issuer `https://token.actions.githubusercontent.com`. TruffleHog's README suggests a looser identity regex; the orb pins the tag. The `.pem` is base64-encoded.
 2. The certificate's `notBefore` (signing time) at least `TRUFFLEHOG_MIN_RELEASE_AGE_DAYS` (default 7) days ago.
